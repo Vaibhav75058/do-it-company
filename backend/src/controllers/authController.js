@@ -454,6 +454,42 @@ const submitVendorKYC = async (req, res) => {
   }
 };
 
+// @desc    Save user push subscription
+// @route   POST /api/auth/user/subscribe
+// @access  Private/User
+const saveUserPushSubscription = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+    user.pushSubscription = req.body;
+    await user.save();
+    res.status(200).json({ success: true, message: 'Push subscription saved' });
+  } catch (error) {
+    console.error('saveUserPushSubscription Error:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+// @desc    Save vendor push subscription
+// @route   POST /api/auth/vendor/subscribe
+// @access  Private/Vendor
+const saveVendorPushSubscription = async (req, res) => {
+  try {
+    const vendor = await Vendor.findById(req.vendor._id);
+    if (!vendor) {
+      return res.status(404).json({ success: false, message: 'Vendor not found' });
+    }
+    vendor.pushSubscription = req.body;
+    await vendor.save();
+    res.status(200).json({ success: true, message: 'Push subscription saved' });
+  } catch (error) {
+    console.error('saveVendorPushSubscription Error:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
 module.exports = {
   userSignup,
   userLogin,
@@ -466,5 +502,7 @@ module.exports = {
   getVendorProfile,
   updateVendorProfile,
   updateVendorServices,
-  submitVendorKYC
+  submitVendorKYC,
+  saveUserPushSubscription,
+  saveVendorPushSubscription
 };

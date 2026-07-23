@@ -11,7 +11,9 @@ const {
   getVendorProfile,
   updateVendorProfile,
   updateVendorServices,
-  submitVendorKYC
+  submitVendorKYC,
+  saveUserPushSubscription,
+  saveVendorPushSubscription
 } = require('../controllers/authController');
 const { validateSignup, validateLogin, validateAdminLogin, validateProfileUpdate } = require('../middlewares/validators');
 
@@ -41,5 +43,9 @@ router.get('/vendor/profile', protect, authorize('vendor'), getVendorProfile);
 router.put('/vendor/profile', protect, authorize('vendor'), validateProfileUpdate, updateVendorProfile);
 router.put('/vendor/services', protect, authorize('vendor'), updateVendorServices);
 router.put('/vendor/kyc', protect, authorize('vendor'), submitVendorKYC);
+
+// Push Subscription routes
+router.post('/user/subscribe', protect, authorize('user'), saveUserPushSubscription);
+router.post('/vendor/subscribe', protect, authorize('vendor'), saveVendorPushSubscription);
 
 module.exports = router;

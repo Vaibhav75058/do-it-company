@@ -97,7 +97,6 @@ const Profile = () => {
     const res = await updateProfile({ serviceRadiusKm: radiusKm });
     setUpdatingRadius(false);
     if (res.success) {
-    if (res.success) {
       setIsEditingRadius(false);
     } else {
       alert(res.message || 'Failed to update radius.');

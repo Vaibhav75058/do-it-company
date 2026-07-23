@@ -6,6 +6,8 @@ import { SocketProvider } from './context/SocketContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Footer from './components/Footer';
 import BrandLoader from './components/BrandLoader';
+import { useAuth } from './context/AuthContext';
+import { subscribeUserToPush } from './utils/push';
 
 // Import Pages
 import Home from './pages/Home';
@@ -45,6 +47,14 @@ const AppContent = () => {
     }, 1000);
     return () => clearTimeout(timer);
   }, []);
+
+  const { isAuthenticated } = useAuth();
+  
+  useEffect(() => {
+    if (isAuthenticated) {
+      subscribeUserToPush('user');
+    }
+  }, [isAuthenticated]);
 
   return (
     <div className="flex flex-col min-h-screen relative">

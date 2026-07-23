@@ -1,11 +1,13 @@
 const Booking = require('../models/Booking');
 const Vendor = require('../models/Vendor');
+const User = require('../models/User');
 const Service = require('../models/Service');
 const Category = require('../models/Category');
 const WalletTransaction = require('../models/WalletTransaction');
 const { getIO } = require('../socket');
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
+const { sendPushNotification } = require('../utils/pushHelper');
 
 // @desc    Create a new Booking (direct booking flow)
 // @route   POST /api/bookings
@@ -93,6 +95,15 @@ const createBooking = async (req, res) => {
       getIO().to('admin').emit('new_booking_request', booking);
     } catch (err) {
       console.error('Socket emission failed:', err.message);
+    }
+
+    // Send Web Push Notification to the vendor
+    if (vendor.pushSubscription) {
+      sendPushNotification(vendor.pushSubscription, {
+        title: 'New Booking Request! 🎉',
+        body: `You have a new service request for ${bookingTime.toLocaleString()}.`,
+        url: '/'
+      });
     }
 
     res.status(201).json({
@@ -536,6 +547,20 @@ const generateOtp = async (req, res) => {
       getIO().to(`user_${booking.user}`).emit('otp_received', { bookingId: booking._id, type, otp });
     } catch (err) {
       console.error('Socket emission failed:', err.message);
+    }
+
+    // Send Web Push Notification to user
+    try {
+      const user = await User.findById(booking.user);
+      if (user && user.pushSubscription) {
+        sendPushNotification(user.pushSubscription, {
+          title: 'Your Service OTP 🔐',
+          body: `Your OTP to ${type === 'start' ? 'start' : 'complete'} the service is: ${otp}`,
+          url: '/'
+        });
+      }
+    } catch (pushErr) {
+      console.error('Push notification failed:', pushErr.message);
     }
 
     res.status(200).json({ success: true, message: `OTP generated and sent to user.` });
