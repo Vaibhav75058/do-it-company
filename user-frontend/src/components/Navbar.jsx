@@ -91,7 +91,7 @@ const Navbar = () => {
             transition={{ duration: 0.5 }}
             className="hidden md:flex items-center gap-4 text-sm font-semibold text-slate-600"
           >
-            <a href="http://localhost:5174" target="_blank" rel="noreferrer" className="hidden lg:flex items-center justify-center px-6 py-2.5 rounded-full bg-[#111827] hover:bg-black text-white font-bold text-sm transition-all active:scale-95 shadow-sm">
+            <a href="https://doit-vendor.vercel.app" target="_blank" rel="noreferrer" className="hidden lg:flex items-center justify-center px-6 py-2.5 rounded-full bg-[#111827] hover:bg-black text-white font-bold text-sm transition-all active:scale-95 shadow-sm">
               Become a Partner
             </a>
 
@@ -273,7 +273,7 @@ const Navbar = () => {
                 
                 <div className="h-px bg-slate-200 my-2"></div>
                 
-                <a href="http://localhost:5174" target="_blank" rel="noreferrer" className="w-full text-left p-4 rounded-xl flex items-center gap-4 text-sm font-bold hover:bg-slate-50 text-slate-700 transition-colors border border-slate-200">
+                <a href="https://doit-vendor.vercel.app" target="_blank" rel="noreferrer" className="w-full text-left p-4 rounded-xl flex items-center gap-4 text-sm font-bold hover:bg-slate-50 text-slate-700 transition-colors border border-slate-200">
                   Become a Partner
                 </a>
               </div>

@@ -124,12 +124,12 @@ const Footer = () => {
               <h3 className="text-white font-extrabold text-base mb-6 tracking-wider uppercase text-xs text-[#2563EB]">Partners</h3>
               <ul className="space-y-3.5 text-sm font-semibold text-slate-400 mb-8">
                 <li>
-                  <a href="http://localhost:5174" target="_blank" rel="noreferrer" className="hover:text-white hover:translate-x-2 transition-all duration-300 flex items-center gap-1 group w-fit">
+                  <a href="https://doit-vendor.vercel.app" target="_blank" rel="noreferrer" className="hover:text-white hover:translate-x-2 transition-all duration-300 flex items-center gap-1 group w-fit">
                     Register as professional <ArrowUpRight size={14} className="opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </a>
                 </li>
                 <li>
-                  <a href="http://localhost:5175" target="_blank" rel="noreferrer" className="hover:text-white hover:translate-x-2 transition-all duration-300 flex items-center gap-1 group w-fit">
+                  <a href="https://doit-admin.vercel.app" target="_blank" rel="noreferrer" className="hover:text-white hover:translate-x-2 transition-all duration-300 flex items-center gap-1 group w-fit">
                     Admin Console <ArrowUpRight size={14} className="opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </a>
                 </li>
