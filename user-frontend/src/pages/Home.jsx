@@ -13,6 +13,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { fadeInUp, staggerContainer, scaleIn, slideInLeft, slideInRight, hoverLift, tapShrink, scrollViewport, modalBackdrop, modalContent } from '../utils/animations';
 
 const Home = () => {
+  const navigate = useNavigate();
   // Try to load from localStorage first for instant render
   const cachedCat = JSON.parse(localStorage.getItem('doit_categories')) || [];
   const cachedMb = JSON.parse(localStorage.getItem('doit_mostBooked')) || [];

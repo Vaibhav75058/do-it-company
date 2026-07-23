@@ -66,7 +66,12 @@ const VendorListing = () => {
   const serviceId = searchParams.get('serviceId');
   const navigate = useNavigate();
 
-  const cachedVendors = JSON.parse(localStorage.getItem(`doit_vendors_${serviceId}`)) || [];
+  let cachedVendors = [];
+  try {
+    cachedVendors = JSON.parse(localStorage.getItem(`doit_vendors_${serviceId}`)) || [];
+  } catch (err) {
+    cachedVendors = [];
+  }
   const [vendors, setVendors] = useState(cachedVendors);
   const [serviceInfo, setServiceInfo] = useState(null);
   const [loading, setLoading] = useState(cachedVendors.length === 0);
