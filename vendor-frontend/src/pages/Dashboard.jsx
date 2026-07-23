@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { SocketContext } from '../context/SocketContext';
 import { fetchVendorBookings, acceptBookingRequest, rejectBookingRequest, generateOtp, verifyOtp, markBookingAsPaid } from '../services/api';
 import ChatModal from '../components/ChatModal';
-import { Clipboard, ShieldAlert, Star, IndianRupee, Briefcase, CheckCircle2, User, Wrench, Settings, MessageSquare, KeyRound, Wallet as WalletIcon, MapPin, LogOut, AlertCircle, X, Bell, Zap, Clock, ShieldCheck, Phone, ChevronRight, Activity, ArrowUpRight } from 'lucide-react';
+import { Clipboard, ShieldAlert, Star, IndianRupee, Briefcase, CheckCircle2, User, Wrench, Settings, MessageSquare, KeyRound, Wallet as WalletIcon, MapPin, LogOut, AlertCircle, X, Bell, Zap, Clock, ShieldCheck, Phone, ChevronRight, Activity, ArrowUpRight, Menu } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
@@ -60,6 +60,9 @@ const Dashboard = () => {
 
   // Custom Action Confirmation Modal State
   const [confirmModal, setConfirmModal] = useState({ show: false, title: '', message: '', onConfirm: null });
+
+  // Mobile Menu State
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
 
   const [liveCoords, setLiveCoords] = useState(null);
   const watchIdRef = React.useRef(null);
@@ -333,11 +336,11 @@ const Dashboard = () => {
     <div className="min-h-screen bg-[#FAFBFC] flex flex-col font-sans relative">
       
       {/* Top Navigation Header - Modern Dark Navy Bar */}
-      <header className="bg-[#0F172A] text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+      <header className="bg-[#0F172A] text-white sticky top-0 z-40 shadow-lg border-b border-slate-800 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#2563EB] flex items-center justify-center p-1.5 shadow-md">
-              <img src="/logo.png" alt="Logo" className="w-full h-full object-contain" />
+            <div className="w-9 h-9 rounded-xl bg-[#2563EB] flex items-center justify-center overflow-hidden shadow-md">
+              <img src="/logo.png" alt="Logo" className="w-full h-full object-cover" />
             </div>
             <div>
               <span className="font-extrabold text-lg text-white tracking-tight leading-none block">
@@ -348,20 +351,70 @@ const Dashboard = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <button onClick={() => navigate('/services')} className="hidden sm:flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors">
-              <Settings size={14} /> Services
-            </button>
-            <button onClick={() => navigate('/wallet')} className="hidden sm:flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 transition-colors">
-              <WalletIcon size={14} /> Wallet
-            </button>
-            <button onClick={() => navigate('/profile')} className="flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-1.5 rounded-xl bg-[#2563EB] text-white hover:bg-blue-600 transition-colors shadow-sm">
-              <User size={14} /> Profile
-            </button>
-            <button onClick={logout} className="p-2 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-xl transition-colors">
-              <LogOut size={16} />
+            {/* Desktop Nav */}
+            <div className="hidden sm:flex items-center gap-3">
+              <button onClick={() => navigate('/services')} className="flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors">
+                <Settings size={14} /> Services
+              </button>
+              <button onClick={() => navigate('/wallet')} className="flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 transition-colors">
+                <WalletIcon size={14} /> Wallet
+              </button>
+              <button onClick={() => navigate('/profile')} className="flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-1.5 rounded-xl bg-[#2563EB] text-white hover:bg-blue-600 transition-colors shadow-sm">
+                <User size={14} /> Profile
+              </button>
+              <button onClick={logout} className="p-2 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-xl transition-colors">
+                <LogOut size={16} />
+              </button>
+            </div>
+
+            {/* Mobile Hamburger Button */}
+            <button 
+              className="sm:hidden p-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
+              onClick={() => setShowMobileMenu(!showMobileMenu)}
+            >
+              {showMobileMenu ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
+
+        {/* Mobile Dropdown Menu */}
+        <AnimatePresence>
+          {showMobileMenu && (
+            <motion.div 
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="sm:hidden bg-[#1E293B] border-b border-slate-700 overflow-hidden absolute top-16 left-0 right-0 z-50 shadow-xl"
+            >
+              <div className="flex flex-col p-4 space-y-3">
+                <button 
+                  onClick={() => { navigate('/services'); setShowMobileMenu(false); }} 
+                  className="flex items-center gap-3 text-sm font-bold px-4 py-3 rounded-xl bg-slate-800/50 hover:bg-slate-800 text-slate-200 transition-colors"
+                >
+                  <Settings size={16} className="text-slate-400" /> Manage Services
+                </button>
+                <button 
+                  onClick={() => { navigate('/wallet'); setShowMobileMenu(false); }} 
+                  className="flex items-center gap-3 text-sm font-bold px-4 py-3 rounded-xl bg-slate-800/50 hover:bg-slate-800 text-emerald-400 transition-colors"
+                >
+                  <WalletIcon size={16} /> Partner Wallet
+                </button>
+                <button 
+                  onClick={() => { navigate('/profile'); setShowMobileMenu(false); }} 
+                  className="flex items-center gap-3 text-sm font-extrabold px-4 py-3 rounded-xl bg-[#2563EB]/10 text-[#2563EB] hover:bg-[#2563EB]/20 transition-colors"
+                >
+                  <User size={16} /> My Profile
+                </button>
+                <button 
+                  onClick={logout} 
+                  className="flex items-center gap-3 text-sm font-bold px-4 py-3 rounded-xl bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition-colors mt-2 border border-rose-500/20"
+                >
+                  <LogOut size={16} /> Logout Securely
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       {/* Toast Notifications */}
@@ -474,17 +527,20 @@ const Dashboard = () => {
             </div>
           </div>
 
-          <div className="bg-white p-4.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div 
+            onClick={() => navigate('/wallet')}
+            className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer flex items-center justify-between group"
+          >
             <div>
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Partner Wallet</p>
+              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider group-hover:text-indigo-500 transition-colors">Partner Wallet</p>
               <h3 className={`text-2xl font-black mt-0.5 ${(vendor?.walletBalance || 0) < -200 ? 'text-rose-600' : 'text-[#0F172A]'}`}>
                 ₹{Number(vendor?.walletBalance || 0).toFixed(2)}
               </h3>
               <p className={`text-[10px] font-bold mt-1 ${(vendor?.walletBalance || 0) < -200 ? 'text-rose-600 animate-pulse' : 'text-indigo-600'}`}>
-                {(vendor?.walletBalance || 0) < -200 ? 'Dues Limit Exceeded!' : 'Available Balance'}
+                {(vendor?.walletBalance || 0) < -200 ? 'Dues Limit Exceeded!' : 'Click to manage'}
               </p>
             </div>
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold ${(vendor?.walletBalance || 0) < -200 ? 'bg-rose-50 text-rose-600' : 'bg-indigo-50 text-indigo-600'}`}>
+            <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold transition-transform group-hover:scale-110 ${(vendor?.walletBalance || 0) < -200 ? 'bg-rose-50 text-rose-600' : 'bg-indigo-50 text-indigo-600'}`}>
               <IndianRupee size={20} />
             </div>
           </div>
@@ -522,10 +578,10 @@ const Dashboard = () => {
             </div>
 
             {/* Categorized Tab Bar */}
-            <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80 w-full sm:w-auto">
+            <div className="flex overflow-x-auto sm:flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80 w-full sm:w-auto snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               <button
                 onClick={() => setJobTabFilter('active')}
-                className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${
+                className={`flex-none px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 snap-center ${
                   jobTabFilter === 'active' 
                     ? 'bg-[#2563EB] text-white shadow-xs' 
                     : 'text-slate-600 hover:text-slate-900'
@@ -536,7 +592,7 @@ const Dashboard = () => {
 
               <button
                 onClick={() => setJobTabFilter('pending')}
-                className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${
+                className={`flex-none px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 snap-center ${
                   jobTabFilter === 'pending' 
                     ? 'bg-amber-500 text-white shadow-xs' 
                     : 'text-slate-600 hover:text-amber-600'
@@ -547,7 +603,7 @@ const Dashboard = () => {
 
               <button
                 onClick={() => setJobTabFilter('completed')}
-                className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${
+                className={`flex-none px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 snap-center ${
                   jobTabFilter === 'completed' 
                     ? 'bg-emerald-600 text-white shadow-xs' 
                     : 'text-slate-600 hover:text-emerald-600'
@@ -558,7 +614,7 @@ const Dashboard = () => {
 
               <button
                 onClick={() => setJobTabFilter('all')}
-                className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all ${
+                className={`flex-none px-4 py-1.5 rounded-lg text-xs font-extrabold transition-all snap-center ${
                   jobTabFilter === 'all' 
                     ? 'bg-slate-900 text-white shadow-xs' 
                     : 'text-slate-600 hover:text-slate-900'
