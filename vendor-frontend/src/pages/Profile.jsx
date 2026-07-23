@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { fetchVendorBookings } from '../services/api';
-import { User, Mail, Phone, MapPin, Star, DollarSign, ShieldCheck, ChevronLeft, LogOut, ToggleLeft, ToggleRight } from 'lucide-react';
+import { updateVendorProfile } from '../services/api';
+import { User, Mail, Phone, MapPin, Star, DollarSign, ShieldCheck, ChevronLeft, LogOut, ToggleLeft, ToggleRight, Edit3 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer, tapShrink } from '../utils/animations';
 
@@ -22,6 +23,11 @@ const Profile = () => {
   const [isEditingRadius, setIsEditingRadius] = useState(false);
   const [updatingRadius, setUpdatingRadius] = useState(false);
 
+  const [isEditingPublicInfo, setIsEditingPublicInfo] = useState(false);
+  const [description, setDescription] = useState('');
+  const [experience, setExperience] = useState('');
+  const [updatingPublicInfo, setUpdatingPublicInfo] = useState(false);
+
   useEffect(() => {
     if (!isAuthenticated) {
       navigate('/login');
@@ -31,6 +37,8 @@ const Profile = () => {
     if (vendor) {
       setIsLive(vendor.availability?.isAvailable || false);
       if (vendor.serviceRadiusKm) setRadiusKm(vendor.serviceRadiusKm);
+      setDescription(vendor.description || '');
+      setExperience(vendor.experience || '');
       loadDashboardStats();
       loadReviewsReceived();
     }
@@ -89,9 +97,22 @@ const Profile = () => {
     const res = await updateProfile({ serviceRadiusKm: radiusKm });
     setUpdatingRadius(false);
     if (res.success) {
+    if (res.success) {
       setIsEditingRadius(false);
     } else {
       alert(res.message || 'Failed to update radius.');
+    }
+  };
+
+  const handleUpdatePublicInfo = async () => {
+    setUpdatingPublicInfo(true);
+    const res = await updateVendorProfile({ description, experience });
+    setUpdatingPublicInfo(false);
+    if (res.success) {
+      setIsEditingPublicInfo(false);
+      updateProfile(res.data); // Update context
+    } else {
+      alert(res.message || 'Failed to update public info.');
     }
   };
 
@@ -162,6 +183,66 @@ const Profile = () => {
                     )}
                   </div>
                 </div>
+              </div>
+
+              {/* Public Details */}
+              <div className="bg-white border border-[#E2E8F0] p-6 rounded-[24px] shadow-sm space-y-4">
+                <div className="flex justify-between items-center mb-2">
+                  <h4 className="text-xs font-bold text-[#94A3B8] uppercase tracking-wider">Public Details</h4>
+                  {!isEditingPublicInfo && (
+                    <button onClick={() => setIsEditingPublicInfo(true)} className="text-xs text-[#2563EB] font-bold flex items-center gap-1 cursor-pointer">
+                      <Edit3 size={12} /> Edit
+                    </button>
+                  )}
+                </div>
+                
+                {!isEditingPublicInfo ? (
+                  <div className="space-y-4">
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-[#94A3B8] block mb-1">About Me</span>
+                      <p className="text-sm text-[#0F172A] font-medium leading-relaxed bg-[#FAFBFC] p-3 rounded-xl border border-[#E2E8F0]">
+                        {vendor?.description || <span className="text-slate-400 italic">No description provided. Add one to attract more customers.</span>}
+                      </p>
+                    </div>
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-[#94A3B8] block mb-1">Experience</span>
+                      <p className="text-sm text-[#0F172A] font-bold">
+                        {vendor?.experience || <span className="text-slate-400 italic font-medium">Not specified</span>}
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-4 bg-[#FAFBFC] p-4 rounded-xl border border-[#E2E8F0]">
+                    <div>
+                      <label className="text-xs font-bold text-[#0F172A] block mb-1.5">About Me</label>
+                      <textarea
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        placeholder="Tell customers about your expertise..."
+                        rows={3}
+                        className="w-full px-3 py-2 text-sm rounded-xl border border-[#CBD5E1] focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] resize-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold text-[#0F172A] block mb-1.5">Experience</label>
+                      <input
+                        type="text"
+                        value={experience}
+                        onChange={(e) => setExperience(e.target.value)}
+                        placeholder="e.g. 5 Years"
+                        className="w-full px-3 py-2 text-sm rounded-xl border border-[#CBD5E1] focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
+                      />
+                    </div>
+                    <div className="flex gap-3 pt-2">
+                      <button onClick={() => { setIsEditingPublicInfo(false); setDescription(vendor?.description || ''); setExperience(vendor?.experience || ''); }} className="flex-1 text-sm text-[#64748B] font-bold cursor-pointer py-2 border border-[#E2E8F0] rounded-xl hover:bg-slate-50 transition-colors">
+                        Cancel
+                      </button>
+                      <button onClick={handleUpdatePublicInfo} disabled={updatingPublicInfo} className="flex-1 text-sm bg-[#2563EB] text-white py-2 rounded-xl font-bold cursor-pointer hover:bg-blue-700 transition-colors shadow-sm">
+                        {updatingPublicInfo ? 'Saving...' : 'Save Details'}
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Service Settings */}

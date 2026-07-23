@@ -339,7 +339,7 @@ const getVendorProfile = async (req, res) => {
 // @route   PUT /api/auth/vendor/profile
 // @access  Private/Vendor
 const updateVendorProfile = async (req, res) => {
-  const { name, phone, description, isAvailable } = req.body;
+  const { name, phone, description, experience, serviceRadiusKm, isAvailable } = req.body;
 
   try {
     const vendor = await Vendor.findById(req.vendor._id);
@@ -349,7 +349,9 @@ const updateVendorProfile = async (req, res) => {
 
     vendor.name = name || vendor.name;
     vendor.phone = phone || vendor.phone;
-    vendor.description = description || vendor.description;
+    if (description !== undefined) vendor.description = description;
+    if (experience !== undefined) vendor.experience = experience;
+    if (serviceRadiusKm !== undefined) vendor.serviceRadiusKm = Number(serviceRadiusKm);
     
     if (typeof isAvailable === 'boolean') {
       vendor.availability = { isAvailable };

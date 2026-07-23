@@ -106,6 +106,17 @@ const vendorSchema = new mongoose.Schema(
       type: Number,
       required: true,
       default: 10
+    },
+    description: {
+      type: String,
+      default: '',
+      trim: true,
+      maxLength: [500, 'Description cannot exceed 500 characters']
+    },
+    experience: {
+      type: String,
+      default: '',
+      trim: true
     }
   },
   {

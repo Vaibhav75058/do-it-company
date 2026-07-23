@@ -458,12 +458,22 @@ const VendorListing = () => {
               {/* Modal Scrollable Body */}
               <div className="p-6 md:p-8 overflow-y-auto space-y-6 flex-1">
                 
-                {/* About & Description */}
-                <div>
-                  <h4 className="text-xs font-extrabold text-slate-400 uppercase tracking-widest mb-2">About Professional</h4>
-                  <p className="text-slate-700 text-sm font-medium leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                    {selectedVendorModal.description || `${selectedVendorModal.name} is a background-verified home service professional dedicated to delivering top-quality services with 100% customer satisfaction.`}
-                  </p>
+                {/* About & Experience */}
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="text-xs font-extrabold text-slate-400 uppercase tracking-widest mb-2">About Professional</h4>
+                    <p className="text-slate-700 text-sm font-medium leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                      {selectedVendorModal.description || `${selectedVendorModal.name} is a background-verified home service professional dedicated to delivering top-quality services with 100% customer satisfaction.`}
+                    </p>
+                  </div>
+                  {selectedVendorModal.experience && (
+                    <div>
+                      <h4 className="text-xs font-extrabold text-slate-400 uppercase tracking-widest mb-2">Experience</h4>
+                      <p className="text-slate-700 text-sm font-bold bg-slate-50 p-4 rounded-2xl border border-slate-100 inline-block">
+                        {selectedVendorModal.experience}
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 {/* Services & Pricing Provided */}
