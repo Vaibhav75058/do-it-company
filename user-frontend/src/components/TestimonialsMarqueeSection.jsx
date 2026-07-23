@@ -81,10 +81,10 @@ const TestimonialsMarqueeSection = () => {
           {infiniteReviews.map((item, index) => (
             <div
               key={`${item.id}-${index}`}
-              className="bg-[#F1F3F5] hover:bg-white rounded-[28px] p-7 md:p-8 border border-slate-200/60 hover:border-slate-300 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between w-[320px] sm:w-[360px] md:w-[400px] shrink-0 min-h-[260px]"
+              className="bg-[#F1F3F5] hover:bg-white rounded-3xl md:rounded-[28px] p-5 md:p-8 border border-slate-200/60 hover:border-slate-300 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between w-[260px] sm:w-[320px] md:w-[400px] shrink-0 min-h-[180px] md:min-h-[260px]"
             >
               {/* Review Text */}
-              <p className="text-slate-700 text-xs sm:text-sm md:text-base leading-relaxed font-medium mb-6">
+              <p className="text-slate-700 text-xs sm:text-sm md:text-base leading-relaxed font-medium mb-4 md:mb-6">
                 "{item.text}"
               </p>
 

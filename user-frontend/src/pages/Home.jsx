@@ -332,7 +332,7 @@ const Home = () => {
 
                 <motion.div 
                   variants={staggerContainer}
-                  className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"
+                  className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"
                 >
                   {mostBookedList.map((service) => (
                     <motion.div 
@@ -359,12 +359,12 @@ const Home = () => {
                         </div>
                       </div>
                       <div className="p-4">
-                        <h3 className="font-bold text-[15px] text-[#0F172A] mb-2 line-clamp-2 group-hover:text-[#2563EB] transition-colors">{service.name}</h3>
+                        <h3 className="font-bold text-lg md:text-[15px] text-[#0F172A] mb-2 line-clamp-2 group-hover:text-[#2563EB] transition-colors">{service.name}</h3>
                         <div className="flex items-center gap-2">
                           <div className="flex gap-0.5">
                             {[1,2,3,4,5].map(i => <Star key={i} size={12} className="fill-amber-400 text-amber-400" />)}
                           </div>
-                          <span className="text-xs font-semibold text-slate-500">4.86 (477K)</span>
+                          <span className="text-sm md:text-xs font-semibold text-slate-500">4.86 (477K)</span>
                         </div>
                       </div>
                     </motion.div>
@@ -405,13 +405,13 @@ const Home = () => {
                   <motion.div 
                     key={i}
                     variants={fadeInUp}
-                    className="text-center p-8 rounded-2xl bg-[#FAFBFC] border border-[#E2E8F0] hover:border-[#2563EB]/20 hover:shadow-lg transition-all group"
+                    className="text-center p-6 md:p-8 rounded-2xl bg-[#FAFBFC] border border-[#E2E8F0] hover:border-[#2563EB]/20 hover:shadow-lg transition-all group"
                   >
-                    <div className="w-12 h-12 mx-auto mb-4 bg-[#EFF6FF] rounded-2xl flex items-center justify-center group-hover:bg-[#2563EB] transition-colors">
-                      <stat.icon size={22} className="text-[#2563EB] group-hover:text-white transition-colors" />
+                    <div className="w-10 h-10 md:w-12 md:h-12 mx-auto mb-3 md:mb-4 bg-[#EFF6FF] rounded-2xl flex items-center justify-center group-hover:bg-[#2563EB] transition-colors">
+                      <stat.icon size={20} className="text-[#2563EB] group-hover:text-white transition-colors" />
                     </div>
-                    <div className="text-3xl md:text-4xl font-extrabold text-[#0F172A] mb-1">{stat.value}</div>
-                    <div className="text-sm font-medium text-slate-500">{stat.label}</div>
+                    <div className="text-2xl md:text-4xl font-extrabold text-[#0F172A] mb-1">{stat.value}</div>
+                    <div className="text-xs md:text-sm font-medium text-slate-500">{stat.label}</div>
                   </motion.div>
                 ))}
               </motion.div>
@@ -429,25 +429,25 @@ const Home = () => {
             viewport={scrollViewport}
             variants={staggerContainer}
           >
-            <motion.div variants={fadeInUp} className="text-center mb-14">
+            <motion.div variants={fadeInUp} className="text-center mb-10 md:mb-14">
               <span className="text-xs font-bold text-[#2563EB] uppercase tracking-widest mb-2 block">Why Choose Us</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-[#0F172A] tracking-tight">The Reasons People Count On Us</h2>
-              <p className="text-slate-500 mt-3 max-w-2xl mx-auto text-base">We're more than just a service company. We're your daily companion for a well-maintained, hassle-free home.</p>
+              <p className="text-slate-500 mt-3 max-w-2xl mx-auto text-sm md:text-base">We're more than just a service company. We're your daily companion for a well-maintained, hassle-free home.</p>
             </motion.div>
 
-            <motion.div variants={staggerContainer} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <motion.div variants={staggerContainer} className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
               {features.map((feat, i) => (
                 <motion.div 
                   key={i}
                   variants={fadeInUp}
                   whileHover={hoverLift}
-                  className="p-7 rounded-2xl bg-white border border-[#E2E8F0] group cursor-default"
+                  className="p-4 md:p-7 rounded-2xl bg-white border border-[#E2E8F0] group cursor-default shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center md:items-start md:text-left"
                 >
-                  <div className="w-12 h-12 mb-5 bg-[#EFF6FF] rounded-2xl flex items-center justify-center group-hover:bg-[#2563EB] transition-colors">
-                    <feat.icon size={22} className="text-[#2563EB] group-hover:text-white transition-colors" />
+                  <div className="w-10 h-10 md:w-12 md:h-12 mb-3 md:mb-5 bg-[#EFF6FF] rounded-2xl flex items-center justify-center group-hover:bg-[#2563EB] transition-colors">
+                    <feat.icon size={20} className="text-[#2563EB] group-hover:text-white transition-colors" />
                   </div>
-                  <h3 className="text-base font-bold text-[#0F172A] mb-2">{feat.title}</h3>
-                  <p className="text-sm text-slate-500 leading-relaxed">{feat.desc}</p>
+                  <h3 className="text-sm md:text-base font-bold text-[#0F172A] mb-1.5 md:mb-2">{feat.title}</h3>
+                  <p className="text-[11px] md:text-sm text-slate-500 leading-relaxed line-clamp-3 md:line-clamp-none">{feat.desc}</p>
                 </motion.div>
               ))}
             </motion.div>
