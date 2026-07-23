@@ -139,6 +139,7 @@ const Dashboard = () => {
         setBookings(prev => [newBooking, ...prev.filter(b => b._id !== newBooking._id)]);
         showToast('🔔 New job request received!');
         setJobTabFilter('pending');
+        setHighAlertBooking(newBooking);
       };
       
       const handleUpdateBooking = (updatedBooking) => {
