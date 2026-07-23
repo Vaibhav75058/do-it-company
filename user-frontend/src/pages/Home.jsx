@@ -289,8 +289,8 @@ const Home = () => {
               {error ? (
                 <div className="text-center py-12 text-rose-500 font-semibold text-sm bg-rose-50 rounded-2xl">{error}</div>
               ) : (
-                <motion.div variants={staggerContainer} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                  <motion.div variants={fadeInUp} className="lg:col-span-2 flex flex-col justify-center pr-4 mb-4 lg:mb-0">
+                <motion.div variants={staggerContainer} className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-6">
+                  <motion.div variants={fadeInUp} className="col-span-2 lg:col-span-2 flex flex-col justify-center pr-4 mb-4 lg:mb-0">
                     <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-gradient-to-r from-[#EFF6FF] to-[#DBEAFE] border border-[#2563EB]/30 text-[#2563EB] text-sm md:text-base font-black tracking-widest uppercase mb-4 w-fit shadow-sm">
                       <Sparkles size={18} className="text-[#2563EB]" />
                       Our Services
@@ -377,7 +377,7 @@ const Home = () => {
 
                 <motion.div 
                   variants={staggerContainer}
-                  className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"
+                  className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 md:gap-6"
                 >
                   {mostBookedList.map((service) => (
                     <motion.div 

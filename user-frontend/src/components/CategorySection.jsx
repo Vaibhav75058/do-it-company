@@ -72,14 +72,14 @@ const CategorySection = ({ category, selectedLocation, onViewAllClick }) => {
       
       <motion.div 
         variants={containerVariants}
-        className="flex gap-4 md:gap-6 overflow-x-auto pb-8 -mx-4 px-4 md:mx-0 md:px-1 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+        className="grid grid-cols-2 md:flex gap-3 md:gap-6 overflow-x-visible md:overflow-x-auto pb-4 md:pb-8 -mx-1 px-1 md:-mx-4 md:px-4 md:snap-x md:snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
       >
         {services.map((service) => (
           <motion.div 
             variants={itemVariants}
             key={service._id}
             onClick={() => navigate(`/vendors?serviceId=${service._id}&location=${selectedLocation}`)}
-            className="group relative flex flex-col cursor-pointer min-w-[260px] w-[260px] md:min-w-[300px] md:w-[300px] snap-center shrink-0 rounded-2xl overflow-hidden bg-white border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300"
+            className="group relative flex flex-col cursor-pointer w-full md:min-w-[300px] md:w-[300px] md:snap-center shrink-0 rounded-2xl overflow-hidden bg-white border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300"
           >
             <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-100">
               <img 
