@@ -12,16 +12,17 @@ import TestimonialsMarqueeSection from '../components/TestimonialsMarqueeSection
 import { motion, AnimatePresence } from 'framer-motion';
 import { fadeInUp, staggerContainer, scaleIn, slideInLeft, slideInRight, hoverLift, tapShrink, scrollViewport, modalBackdrop, modalContent } from '../utils/animations';
 
-let cachedCategories = null;
-let cachedMostBooked = null;
-
 const Home = () => {
-  const [categoriesList, setCategoriesList] = useState(cachedCategories || []);
-  const [mostBookedList, setMostBookedList] = useState(cachedMostBooked || []);
+  // Try to load from localStorage first for instant render
+  const cachedCat = JSON.parse(localStorage.getItem('doit_categories')) || [];
+  const cachedMb = JSON.parse(localStorage.getItem('doit_mostBooked')) || [];
+
+  const [categoriesList, setCategoriesList] = useState(cachedCat);
+  const [mostBookedList, setMostBookedList] = useState(cachedMb);
   const [servicesList, setServicesList] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [servicesLoading, setServicesLoading] = useState(false);
-  const [loading, setLoading] = useState(!cachedCategories || !cachedMostBooked);
+  const [loading, setLoading] = useState(cachedCat.length === 0 || cachedMb.length === 0);
   const [error, setError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLocation, setSelectedLocation] = useState('New Delhi');
@@ -78,9 +79,6 @@ const Home = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      if (cachedCategories && cachedMostBooked) {
-        return; // Skip fetch if we already have the data
-      }
       try {
         const [catRes, mostBookedRes] = await Promise.all([
           fetchCategories(),
@@ -90,12 +88,12 @@ const Home = () => {
         if (catRes.success) {
           const catData = Array.isArray(catRes.data) ? catRes.data : (catRes.data?.data || []);
           setCategoriesList(catData);
-          cachedCategories = catData;
+          localStorage.setItem('doit_categories', JSON.stringify(catData));
         }
         if (mostBookedRes.success) {
           const mbData = Array.isArray(mostBookedRes.data) ? mostBookedRes.data : (mostBookedRes.data?.data || []);
           setMostBookedList(mbData);
-          cachedMostBooked = mbData;
+          localStorage.setItem('doit_mostBooked', JSON.stringify(mbData));
         }
 
       } catch (err) {
@@ -120,11 +118,8 @@ const Home = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FAFBFC] flex flex-col">
-        <Navbar />
-        <main className="flex-1 w-full max-w-7xl mx-auto flex items-center justify-center">
-          <BrandLoader fullScreen={false} />
-        </main>
+      <div className="fixed inset-0 bg-[#FAFBFC] z-[9999] flex items-center justify-center">
+        <BrandLoader fullScreen={false} />
       </div>
     );
   }

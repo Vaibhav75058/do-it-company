@@ -5,6 +5,7 @@ import { fetchNearbyVendors, fetchServiceById, fetchVendorReviews } from '../ser
 import VendorCard from '../components/VendorCard';
 import { MapPin, Search, ChevronLeft, Map, SlidersHorizontal, ArrowUpDown, X, Star, CheckCircle2, ShieldCheck, Wrench, Calendar, Info, ChevronRight, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import BrandLoader from '../components/BrandLoader';
 import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
@@ -65,9 +66,10 @@ const VendorListing = () => {
   const serviceId = searchParams.get('serviceId');
   const navigate = useNavigate();
 
-  const [vendors, setVendors] = useState([]);
+  const cachedVendors = JSON.parse(localStorage.getItem(`doit_vendors_${serviceId}`)) || [];
+  const [vendors, setVendors] = useState(cachedVendors);
   const [serviceInfo, setServiceInfo] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(cachedVendors.length === 0);
   
   const [coords, setCoords] = useState(null); 
   const [isLocating, setIsLocating] = useState(false);
@@ -206,6 +208,7 @@ const VendorListing = () => {
       const res = await fetchNearbyVendors(longitude, latitude, serviceId, 50000);
       if (res.success) {
         setVendors(res.data);
+        localStorage.setItem(`doit_vendors_${serviceId}`, JSON.stringify(res.data));
       }
     } catch (err) {
       console.error('Failed to load vendors:', err);
@@ -240,6 +243,14 @@ const VendorListing = () => {
       setReviewsLoading(false);
     }
   };
+
+  if (loading) {
+    return (
+      <div className="fixed inset-0 bg-[#FAFBFC] z-[9999] flex items-center justify-center">
+        <BrandLoader fullScreen={false} />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#FAFBFC] flex flex-col font-sans relative">
