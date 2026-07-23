@@ -123,6 +123,42 @@ const AdminLayout = ({ children }) => {
           })}
         </div>
 
+        {/* Footer User Info */}
+        <div className="p-4 border-t border-slate-800">
+          {(!collapsed || mobileMenuOpen) ? (
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 overflow-hidden">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#2563EB] to-indigo-600 text-white flex items-center justify-center font-black text-sm shrink-0 border border-blue-400/30">
+                  {admin?.name ? admin.name.charAt(0).toUpperCase() : 'A'}
+                </div>
+                <div className="truncate">
+                  <p className="text-xs font-black text-white truncate">{admin?.name || 'Super Admin'}</p>
+                  <p className="text-[10px] text-emerald-400 font-bold flex items-center gap-1 mt-0.5">
+                    <ShieldCheck size={12} /> Root Access
+                  </p>
+                </div>
+              </div>
+              <button 
+                onClick={logout}
+                title="Logout"
+                className="p-2 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-xl transition-colors shrink-0"
+              >
+                <LogOut size={18} />
+              </button>
+            </div>
+          ) : (
+            <div className="flex justify-center">
+              <button 
+                onClick={logout}
+                title="Logout"
+                className="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-xl transition-colors"
+              >
+                <LogOut size={20} />
+              </button>
+            </div>
+          )}
+        </div>
+
       </aside>
 
       {/* MAIN CONTENT AREA */}
@@ -153,25 +189,6 @@ const AdminLayout = ({ children }) => {
               <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-rose-500 rounded-full animate-ping"></span>
               <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-rose-500 rounded-full"></span>
             </Link>
-
-            <div className="h-8 w-px bg-slate-200 hidden sm:block"></div>
-
-            <div className="flex items-center gap-3">
-              <div className="text-right hidden sm:block">
-                <p className="text-xs font-black text-slate-900">{admin?.name || 'Administrator'}</p>
-                <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Control Hub</p>
-              </div>
-              <div className="w-10 h-10 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center font-black text-sm shadow-md">
-                {admin?.name ? admin.name.charAt(0).toUpperCase() : 'A'}
-              </div>
-              <button 
-                onClick={logout}
-                title="Logout"
-                className="p-2 ml-2 text-rose-500 bg-rose-50 hover:bg-rose-100 hover:text-rose-600 rounded-xl transition-colors shrink-0 shadow-sm"
-              >
-                <LogOut size={18} />
-              </button>
-            </div>
           </div>
         </header>
 
