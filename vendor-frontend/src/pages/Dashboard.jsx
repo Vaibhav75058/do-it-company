@@ -34,8 +34,9 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const { socket } = useContext(SocketContext);
 
-  const [bookings, setBookings] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const cachedBookings = JSON.parse(localStorage.getItem('vendor_bookings_cache') || '[]');
+  const [bookings, setBookings] = useState(cachedBookings);
+  const [loading, setLoading] = useState(cachedBookings.length === 0);
   const [error, setError] = useState('');
   const [toastMessage, setToastMessage] = useState('');
   const [actionLoading, setActionLoading] = useState(false);
@@ -181,11 +182,12 @@ const Dashboard = () => {
   }, [socket, refreshProfile, showChatModal, chatBooking]);
 
   const loadDashboardData = async () => {
-    setLoading(true);
+    if (bookings.length === 0) setLoading(true);
     try {
       const res = await fetchVendorBookings();
       if (res.success) {
         setBookings(res.data);
+        localStorage.setItem('vendor_bookings_cache', JSON.stringify(res.data));
       }
       await refreshProfile();
     } catch (err) {
