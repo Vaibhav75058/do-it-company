@@ -19,18 +19,18 @@ const { validateSignup, validateLogin, validateAdminLogin, validateProfileUpdate
 
 const router = express.Router();
 
-const { strictLimiter } = require('../middlewares/rateLimiter');
+const { strictLimiter, authLimiter } = require('../middlewares/rateLimiter');
 
 // User routes
-router.post('/user/signup', strictLimiter, validateSignup, userSignup);
-router.post('/user/login', strictLimiter, validateLogin, userLogin);
+router.post('/user/signup', authLimiter, validateSignup, userSignup);
+router.post('/user/login', authLimiter, validateLogin, userLogin);
 
 // Vendor routes
-router.post('/vendor/signup', strictLimiter, validateSignup, vendorSignup);
-router.post('/vendor/login', strictLimiter, validateLogin, vendorLogin);
+router.post('/vendor/signup', authLimiter, validateSignup, vendorSignup);
+router.post('/vendor/login', authLimiter, validateLogin, vendorLogin);
 
 // Admin routes (Admin signup is handled via seedAdmin.js script only)
-router.post('/admin/login', strictLimiter, validateAdminLogin, adminLogin);
+router.post('/admin/login', authLimiter, validateAdminLogin, adminLogin);
 
 // Private User Profile endpoints
 const { protect, authorize } = require('../middlewares/auth');

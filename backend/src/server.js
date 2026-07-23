@@ -9,18 +9,22 @@ const connectDB = require('./config/db');
 
 const app = express();
 
-// Middlewares
-app.use(helmet());
+// Security Middlewares
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" }
+}));
 app.use(cors());
 app.use(morgan('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+
+// Payload size limit to prevent memory exhaustion / payload flooding attacks (DDoS)
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use('/uploads', express.static(require('path').join(__dirname, '../uploads')));
 
 // Data sanitization against NoSQL query injection
 app.use(mongoSanitize());
 
-// Rate Limiter
+// Rate Limiter for all API endpoints (DDoS Protection)
 const { globalLimiter } = require('./middlewares/rateLimiter');
 app.use('/api', globalLimiter);
 
