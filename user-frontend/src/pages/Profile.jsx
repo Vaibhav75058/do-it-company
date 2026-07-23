@@ -289,10 +289,10 @@ const Profile = () => {
         {/* LEFT COLUMN: Profile Info & Navigation */}
         <motion.div variants={fadeInUp} className="w-full lg:w-80 shrink-0">
           <button 
-            onClick={() => navigate('/')}
+            onClick={() => window.history.length > 2 ? navigate(-1) : navigate('/')}
             className="flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#2563EB] mb-6 transition-colors w-fit group"
           >
-            <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" /> Back to Home
+            <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" /> Back
           </button>
 
           <div className="bg-white border border-slate-100 rounded-[20px] p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-center relative overflow-hidden mb-6 group">

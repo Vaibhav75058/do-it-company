@@ -12,13 +12,16 @@ import TestimonialsMarqueeSection from '../components/TestimonialsMarqueeSection
 import { motion, AnimatePresence } from 'framer-motion';
 import { fadeInUp, staggerContainer, scaleIn, slideInLeft, slideInRight, hoverLift, tapShrink, scrollViewport, modalBackdrop, modalContent } from '../utils/animations';
 
+let cachedCategories = null;
+let cachedMostBooked = null;
+
 const Home = () => {
-  const [categoriesList, setCategoriesList] = useState([]);
-  const [mostBookedList, setMostBookedList] = useState([]);
+  const [categoriesList, setCategoriesList] = useState(cachedCategories || []);
+  const [mostBookedList, setMostBookedList] = useState(cachedMostBooked || []);
   const [servicesList, setServicesList] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [servicesLoading, setServicesLoading] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!cachedCategories || !cachedMostBooked);
   const [error, setError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLocation, setSelectedLocation] = useState('New Delhi');
@@ -75,6 +78,9 @@ const Home = () => {
 
   useEffect(() => {
     const fetchData = async () => {
+      if (cachedCategories && cachedMostBooked) {
+        return; // Skip fetch if we already have the data
+      }
       try {
         const [catRes, mostBookedRes] = await Promise.all([
           fetchCategories(),
@@ -84,10 +90,12 @@ const Home = () => {
         if (catRes.success) {
           const catData = Array.isArray(catRes.data) ? catRes.data : (catRes.data?.data || []);
           setCategoriesList(catData);
+          cachedCategories = catData;
         }
         if (mostBookedRes.success) {
           const mbData = Array.isArray(mostBookedRes.data) ? mostBookedRes.data : (mostBookedRes.data?.data || []);
           setMostBookedList(mbData);
+          cachedMostBooked = mbData;
         }
 
       } catch (err) {

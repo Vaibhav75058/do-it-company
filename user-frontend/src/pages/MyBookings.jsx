@@ -301,10 +301,10 @@ const MyBookings = () => {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
             <button 
-              onClick={() => navigate('/')}
+              onClick={() => window.history.length > 2 ? navigate(-1) : navigate('/')}
               className="flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#2563EB] mb-2 transition-colors w-fit group"
             >
-              <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" /> Home
+              <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" /> Back
             </button>
             <h1 className="text-3xl md:text-4xl font-extrabold text-[#0F172A] tracking-tight">My Bookings</h1>
           </div>

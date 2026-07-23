@@ -250,10 +250,10 @@ const VendorListing = () => {
         {/* LEFT COLUMN - LISTING */}
         <div className="flex-1 lg:max-w-3xl flex flex-col w-full lg:w-[60%]">
           <button 
-            onClick={() => navigate('/')}
+            onClick={() => window.history.length > 2 ? navigate(-1) : navigate('/')}
             className="flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#2563EB] mb-6 transition-colors w-fit group"
           >
-            <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" /> Back to Categories
+            <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" /> Back
           </button>
 
           <div className="mb-8">
