@@ -159,7 +159,7 @@ const BookingCard = ({ booking, onCancelClick, onReviewClick, onPayNowClick, isP
           </button>
         )}
 
-        {!['cancelled', 'rejected'].includes(booking.status) && onChatClick && (
+        {!['completed', 'cancelled', 'rejected'].includes(booking.status) && onChatClick && (
           <button 
             onClick={() => onChatClick(booking)}
             className="flex-1 md:flex-none bg-[#EFF6FF] hover:bg-blue-100 text-[#2563EB] font-bold px-4 py-2 rounded-xl text-xs transition-all border border-blue-200/50 flex items-center justify-center gap-1.5"

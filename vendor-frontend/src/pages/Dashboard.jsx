@@ -57,7 +57,7 @@ const Dashboard = () => {
   // Chat & Toast Notification states
   const [showChatModal, setShowChatModal] = useState(false);
   const [chatBooking, setChatBooking] = useState(null);
-  const [chatNotification, setChatNotification] = useState(null);
+  // Chat Notification moved to GlobalNotificationListener
 
   // Custom Action Confirmation Modal State
   const [confirmModal, setConfirmModal] = useState({ show: false, title: '', message: '', onConfirm: null });
@@ -139,7 +139,6 @@ const Dashboard = () => {
   useEffect(() => {
     if (socket) {
       const handleNewBooking = (newBooking) => {
-        playSound('booking');
         setBookings(prev => [newBooking, ...prev.filter(b => b._id !== newBooking._id)]);
         showToast('🔔 New job request received!');
         setJobTabFilter('pending');
@@ -150,31 +149,17 @@ const Dashboard = () => {
         setBookings(prev => prev.map(b => b._id === updatedBooking._id ? updatedBooking : b));
       };
 
-      const handleNewMessage = (msg) => {
-        if (msg.senderModel === 'Vendor') return; // Ignore own messages
-        playSound('message');
-        if (!showChatModal || (chatBooking && chatBooking._id !== msg.booking)) {
-          setChatNotification({
-            bookingId: msg.booking,
-            senderName: msg.sender?.name || 'Customer',
-            text: msg.content
-          });
-        }
-      };
-
       const handleKYCUpdate = () => { refreshProfile(); };
       const handleWalletUpdate = () => { refreshProfile(); };
 
       socket.on('new_booking_request', handleNewBooking);
       socket.on('booking_status_update', handleUpdateBooking);
-      socket.on('new_message', handleNewMessage);
       socket.on('kyc_status_updated', handleKYCUpdate);
       socket.on('wallet_updated', handleWalletUpdate);
 
       return () => {
         socket.off('new_booking_request', handleNewBooking);
         socket.off('booking_status_update', handleUpdateBooking);
-        socket.off('new_message', handleNewMessage);
         socket.off('kyc_status_updated', handleKYCUpdate);
         socket.off('wallet_updated', handleWalletUpdate);
       };
@@ -420,37 +405,6 @@ const Dashboard = () => {
       </header>
 
       {/* Toast Notifications */}
-      <AnimatePresence>
-        {chatNotification && (
-          <motion.div 
-            initial={{ opacity: 0, y: -50, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -50, scale: 0.9 }}
-            className="fixed top-20 right-4 z-[99999] max-w-sm bg-[#0F172A] text-white p-4 rounded-2xl shadow-2xl border border-blue-500/30 flex items-center justify-between gap-4"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#2563EB] flex items-center justify-center text-white shrink-0">
-                <MessageSquare size={20} />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-blue-400">Message from {chatNotification.senderName}</p>
-                <p className="text-xs text-slate-200 line-clamp-1 font-medium mt-0.5">{chatNotification.text}</p>
-              </div>
-            </div>
-            <button 
-              onClick={() => {
-                const targetBooking = bookings.find(b => b._id === chatNotification.bookingId);
-                if (targetBooking) openChatModal(targetBooking);
-                else setChatNotification(null);
-              }}
-              className="px-3 py-1.5 bg-[#2563EB] hover:bg-blue-600 rounded-lg text-xs font-extrabold text-white shrink-0 shadow-md"
-            >
-              Open
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       <AnimatePresence>
         {toastMessage && (
           <motion.div 

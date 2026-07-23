@@ -8,6 +8,7 @@ import Footer from './components/Footer';
 import BrandLoader from './components/BrandLoader';
 import { useAuth } from './context/AuthContext';
 import { subscribeUserToPush } from './utils/push';
+import GlobalNotificationListener from './components/GlobalNotificationListener';
 
 // Import Pages
 import Home from './pages/Home';
@@ -125,6 +126,7 @@ function App() {
       <AuthProvider>
         <SocketProvider>
           <Router>
+            <GlobalNotificationListener />
             <AppContent />
           </Router>
         </SocketProvider>

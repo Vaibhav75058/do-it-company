@@ -15,6 +15,7 @@ import Wallet from './pages/Wallet';
 import { useAuth } from './context/AuthContext';
 import { subscribeUserToPush } from './utils/push';
 import { useEffect } from 'react';
+import GlobalNotificationListener from './components/GlobalNotificationListener';
 
 const AppContent = () => {
   const { isAuthenticated } = useAuth();
@@ -81,6 +82,7 @@ function App() {
     <AuthProvider>
       <SocketProvider>
         <Router>
+          <GlobalNotificationListener />
           <AppContent />
         </Router>
       </SocketProvider>

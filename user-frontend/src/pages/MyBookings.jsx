@@ -24,10 +24,7 @@ const MyBookings = () => {
   const [showChatModal, setShowChatModal] = useState(false);
   const [chatBooking, setChatBooking] = useState(null);
 
-  // In-Screen Toast & OTP Notification states
-  const [chatNotification, setChatNotification] = useState(null);
-  const [otpNotification, setOtpNotification] = useState(null);
-  const [copiedOtp, setCopiedOtp] = useState(false);
+  // Removed In-Screen Toast & OTP Notification states
 
   // Confirmation Modal for Cancellation
   const [cancelModalBookingId, setCancelModalBookingId] = useState(null);
@@ -62,27 +59,7 @@ const MyBookings = () => {
   useEffect(() => {
     if (socket) {
       const handleUpdateBooking = (updatedBooking) => {
-        if (updatedBooking.status === 'accepted') playSound('accepted');
-        else if (updatedBooking.status === 'completed') playSound('completed');
         setBookings(prev => prev.map(b => b._id === updatedBooking._id ? updatedBooking : b));
-      };
-
-      const handleOtpReceived = ({ bookingId, type, otp }) => {
-        playSound('otp');
-        setOtpNotification({ bookingId, type, otp });
-        loadBookings();
-      };
-
-      const handleNewMessage = (msg) => {
-        if (msg.senderModel === 'User') return; // Ignore own messages
-        playSound('message');
-        if (!showChatModal || (chatBooking && chatBooking._id !== msg.booking)) {
-          setChatNotification({
-            bookingId: msg.booking,
-            senderName: msg.sender?.name || 'Partner',
-            text: msg.content
-          });
-        }
       };
 
       const handleVendorLocation = ({ bookingId, lat, lng }) => {
@@ -90,14 +67,10 @@ const MyBookings = () => {
       };
 
       socket.on('booking_status_update', handleUpdateBooking);
-      socket.on('otp_received', handleOtpReceived);
-      socket.on('new_message', handleNewMessage);
       socket.on('vendor_location_update', handleVendorLocation);
 
       return () => {
         socket.off('booking_status_update', handleUpdateBooking);
-        socket.off('otp_received', handleOtpReceived);
-        socket.off('new_message', handleNewMessage);
         socket.off('vendor_location_update', handleVendorLocation);
       };
     }
@@ -214,87 +187,6 @@ const MyBookings = () => {
     <div className="min-h-screen bg-[#FAFBFC] flex flex-col font-sans relative">
       <Navbar />
 
-      {/* Floating In-Screen Notification Toast for New Messages */}
-      <AnimatePresence>
-        {chatNotification && (
-          <motion.div 
-            initial={{ opacity: 0, y: -50, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -50, scale: 0.9 }}
-            className="fixed top-20 right-4 z-[99999] max-w-sm bg-[#0F172A] text-white p-4 rounded-2xl shadow-2xl border border-blue-500/30 flex items-center justify-between gap-4"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#2563EB] flex items-center justify-center text-white shrink-0">
-                <MessageSquare size={20} />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-blue-400">New Message from {chatNotification.senderName}</p>
-                <p className="text-xs text-slate-200 line-clamp-1 font-medium mt-0.5">{chatNotification.text}</p>
-              </div>
-            </div>
-            <button 
-              onClick={() => {
-                const targetBooking = bookings.find(b => b._id === chatNotification.bookingId);
-                if (targetBooking) handleOpenChat(targetBooking);
-                else setChatNotification(null);
-              }}
-              className="px-3 py-1.5 bg-[#2563EB] hover:bg-blue-600 rounded-lg text-xs font-extrabold text-white shrink-0 shadow-md"
-            >
-              Open
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Floating In-Screen OTP Notification Banner (REPLACES BROWSER ALERT) */}
-      <AnimatePresence>
-        {otpNotification && (
-          <motion.div 
-            initial={{ opacity: 0, y: -50, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -50, scale: 0.9 }}
-            className="fixed top-20 left-1/2 -translate-x-1/2 z-[99999] max-w-md w-[92%] bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white p-5 rounded-3xl shadow-2xl border-2 border-[#2563EB] flex items-center justify-between gap-4"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center shadow-lg shrink-0">
-                <KeyRound size={24} />
-              </div>
-              <div>
-                <span className="text-[10px] font-extrabold text-blue-400 uppercase tracking-widest block">
-                  Service {otpNotification.type === 'start' ? 'Start' : 'Completion'} OTP
-                </span>
-                <div className="flex gap-1.5 mt-1">
-                  {otpNotification.otp.toString().split('').map((digit, i) => (
-                    <span key={i} className="w-7 h-8 bg-white/10 rounded-lg flex items-center justify-center font-mono font-black text-lg text-white border border-white/20">
-                      {digit}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-            
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => {
-                  navigator.clipboard.writeText(otpNotification.otp);
-                  setCopiedOtp(true);
-                  setTimeout(() => setCopiedOtp(false), 2000);
-                }}
-                className="p-2.5 bg-white/10 hover:bg-white/20 rounded-xl text-white transition-colors"
-                title="Copy OTP"
-              >
-                {copiedOtp ? <Check size={18} className="text-emerald-400" /> : <Copy size={18} />}
-              </button>
-              <button 
-                onClick={() => setOtpNotification(null)}
-                className="p-2.5 hover:bg-white/10 rounded-xl text-slate-400 hover:text-white transition-colors"
-              >
-                <X size={18} />
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 py-8 lg:py-12">
         
