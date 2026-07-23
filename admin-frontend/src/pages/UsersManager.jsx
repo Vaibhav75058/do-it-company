@@ -9,19 +9,24 @@ import { fadeInUp, staggerContainer, hoverLift, tapShrink } from '../utils/anima
 import AdminLayout from '../components/AdminLayout';
 
 const UsersManager = () => {
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
+  const cachedUsers = JSON.parse(localStorage.getItem('admin_users_cache') || '[]');
+  const [users, setUsers] = useState(cachedUsers);
+  const [loading, setLoading] = useState(cachedUsers.length === 0);
+
   const loadUsers = async () => {
-    setLoading(true);
+    if (users.length === 0 || page !== 1 || search !== '') setLoading(true);
     try {
       const res = await api.get(`/admin/users?page=${page}&limit=10&search=${search}`);
       if (res.data.success) {
         setUsers(res.data.data);
         setTotalPages(res.data.pagination.pages);
+        if (page === 1 && search === '') {
+          localStorage.setItem('admin_users_cache', JSON.stringify(res.data.data));
+        }
       }
     } catch (error) {
       console.error('Failed to fetch users:', error);

@@ -123,35 +123,6 @@ const AdminLayout = ({ children }) => {
           })}
         </div>
 
-        {/* Footer User Info */}
-        <div className="p-4 border-t border-slate-800">
-          <div className={`flex items-center gap-3 ${(collapsed && !mobileMenuOpen) ? 'justify-center' : 'justify-between'}`}>
-            <div className="flex items-center gap-3 overflow-hidden">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#2563EB] to-indigo-600 text-white flex items-center justify-center font-black text-sm shrink-0 border border-blue-400/30">
-                {admin?.name ? admin.name.charAt(0).toUpperCase() : 'A'}
-              </div>
-              {(!collapsed || mobileMenuOpen) && (
-                <div className="truncate">
-                  <p className="text-xs font-black text-white truncate">{admin?.name || 'Super Admin'}</p>
-                  <p className="text-[10px] text-emerald-400 font-bold flex items-center gap-1 mt-0.5">
-                    <ShieldCheck size={12} /> Root Access
-                  </p>
-                </div>
-              )}
-            </div>
-
-            {(!collapsed || mobileMenuOpen) && (
-              <button 
-                onClick={logout}
-                title="Logout"
-                className="p-2 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-xl transition-colors shrink-0"
-              >
-                <LogOut size={18} />
-              </button>
-            )}
-          </div>
-        </div>
-
       </aside>
 
       {/* MAIN CONTENT AREA */}
@@ -193,6 +164,13 @@ const AdminLayout = ({ children }) => {
               <div className="w-10 h-10 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center font-black text-sm shadow-md">
                 {admin?.name ? admin.name.charAt(0).toUpperCase() : 'A'}
               </div>
+              <button 
+                onClick={logout}
+                title="Logout"
+                className="p-2 ml-2 text-rose-500 bg-rose-50 hover:bg-rose-100 hover:text-rose-600 rounded-xl transition-colors shrink-0 shadow-sm"
+              >
+                <LogOut size={18} />
+              </button>
             </div>
           </div>
         </header>

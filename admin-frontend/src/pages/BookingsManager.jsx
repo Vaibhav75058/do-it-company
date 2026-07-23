@@ -7,22 +7,26 @@ import { motion, AnimatePresence } from 'framer-motion';
 import AdminLayout from '../components/AdminLayout';
 
 const BookingsManager = () => {
-  const [bookings, setBookings] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  // Default to 'live' (Active running bookings between customer and vendor)
   const [statusFilter, setStatusFilter] = useState('live');
+
+  const cachedBookings = JSON.parse(localStorage.getItem('admin_live_bookings_cache') || '[]');
+  const [bookings, setBookings] = useState(cachedBookings);
+  const [loading, setLoading] = useState(cachedBookings.length === 0);
 
   const { socket } = useContext(SocketContext);
 
   const fetchBookings = async () => {
-    setLoading(true);
+    if (bookings.length === 0 || page !== 1 || statusFilter !== 'live') setLoading(true);
     try {
       const res = await api.get(`/admin/bookings?page=${page}&limit=15&status=${statusFilter}`);
       if (res.data.success) {
         setBookings(res.data.data);
         setTotalPages(res.data.pagination.pages);
+        if (page === 1 && statusFilter === 'live') {
+          localStorage.setItem('admin_live_bookings_cache', JSON.stringify(res.data.data));
+        }
       }
     } catch (error) {
       console.error('Failed to fetch bookings:', error);

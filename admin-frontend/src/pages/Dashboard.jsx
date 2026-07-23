@@ -47,16 +47,19 @@ const StatCard = ({ title, value, icon: Icon, colorClass, linkTo, subtitle, badg
 
 const Dashboard = () => {
   const { admin } = useContext(AuthContext);
-  const [stats, setStats] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const cachedStats = JSON.parse(localStorage.getItem('admin_dashboard_cache') || 'null');
+  const [stats, setStats] = useState(cachedStats);
+  const [loading, setLoading] = useState(!cachedStats);
   const navigate = useNavigate();
 
   useEffect(() => {
     const loadStats = async () => {
+      if (!stats) setLoading(true);
       try {
         const response = await fetchAdminStats();
         if (response.success) {
           setStats(response.data);
+          localStorage.setItem('admin_dashboard_cache', JSON.stringify(response.data));
         }
       } catch (error) {
         console.error('Failed to fetch stats:', error);

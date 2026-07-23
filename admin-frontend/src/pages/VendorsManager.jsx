@@ -8,19 +8,24 @@ import { fadeInUp, staggerContainer, hoverLift, tapShrink } from '../utils/anima
 import AdminLayout from '../components/AdminLayout';
 
 const VendorsManager = () => {
-  const [vendors, setVendors] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
+  const cachedVendors = JSON.parse(localStorage.getItem('admin_vendors_cache') || '[]');
+  const [vendors, setVendors] = useState(cachedVendors);
+  const [loading, setLoading] = useState(cachedVendors.length === 0);
+
   const loadVendors = async () => {
-    setLoading(true);
+    if (vendors.length === 0 || page !== 1 || search !== '') setLoading(true);
     try {
       const res = await api.get(`/admin/vendors?page=${page}&limit=10&search=${search}`);
       if (res.data.success) {
         setVendors(res.data.data);
         setTotalPages(res.data.pagination.pages);
+        if (page === 1 && search === '') {
+          localStorage.setItem('admin_vendors_cache', JSON.stringify(res.data.data));
+        }
       }
     } catch (error) {
       console.error('Failed to fetch vendors:', error);
