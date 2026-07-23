@@ -188,6 +188,18 @@ const Home = () => {
                   </form>
                 </motion.div>
 
+                {/* Nearby Providers Button */}
+                <motion.div variants={fadeInUp} className="w-full mt-4">
+                  <button 
+                    onClick={() => navigate(`/vendors?location=${selectedLocation}`)}
+                    className="group inline-flex items-center gap-2 px-6 py-3 bg-white text-[#2563EB] border-2 border-[#2563EB]/20 hover:border-[#2563EB] rounded-2xl font-extrabold text-sm transition-all shadow-sm hover:shadow-md"
+                  >
+                    <MapPin size={18} className="group-hover:animate-bounce" />
+                    Find Nearby Service Providers
+                    <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                  </button>
+                </motion.div>
+
                 {/* Trust Indicators */}
                 <motion.div variants={fadeInUp} className="flex items-center gap-4 pt-2">
                   <div className="flex -space-x-3">
@@ -310,6 +322,35 @@ const Home = () => {
           </section>
 
           {/* ============================================
+              NEARBY PROVIDERS BANNER
+              ============================================ */}
+          <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={scrollViewport}
+              className="w-full bg-gradient-to-r from-[#2563EB] to-[#1E40AF] rounded-3xl p-8 md:p-12 shadow-2xl overflow-hidden relative"
+            >
+              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+              <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#60A5FA]/20 rounded-full blur-2xl translate-y-1/2 -translate-x-1/4 pointer-events-none"></div>
+              
+              <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div className="text-center md:text-left text-white max-w-xl">
+                  <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3">Looking for professionals in your area?</h3>
+                  <p className="text-blue-100 font-medium md:text-lg">Skip the category search and browse all top-rated verified partners available near you right now.</p>
+                </div>
+                <button 
+                  onClick={() => navigate(`/vendors?location=${selectedLocation}`)}
+                  className="bg-white text-[#2563EB] hover:bg-slate-50 px-8 py-4 rounded-2xl font-extrabold text-base md:text-lg shadow-[0_8px_30px_rgba(255,255,255,0.2)] hover:shadow-[0_15px_40px_rgba(255,255,255,0.3)] transition-all flex items-center gap-2 group whitespace-nowrap shrink-0"
+                >
+                  <MapPin size={22} className="group-hover:animate-bounce" />
+                  View All Nearby Providers
+                </button>
+              </div>
+            </motion.div>
+          </section>
+
+          {/* ============================================
               TESTIMONIALS AUTO-SCROLLING MARQUEE SECTION
               ============================================ */}
           <TestimonialsMarqueeSection />
@@ -383,7 +424,7 @@ const Home = () => {
             ============================================ */}
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {categoriesList.map(cat => (
-            <CategorySection key={cat._id} category={cat} selectedLocation={selectedLocation} />
+            <CategorySection key={cat._id} category={cat} selectedLocation={selectedLocation} onViewAllClick={handleCategorySelect} />
           ))}
         </div>
 

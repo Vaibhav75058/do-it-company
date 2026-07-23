@@ -4,7 +4,7 @@ import { fetchServicesByCategory } from '../services/api';
 import { Star, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-const CategorySection = ({ category, selectedLocation }) => {
+const CategorySection = ({ category, selectedLocation, onViewAllClick }) => {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
@@ -63,7 +63,7 @@ const CategorySection = ({ category, selectedLocation }) => {
       <div className="flex items-center justify-between mb-6 md:mb-8 px-1">
         <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">{category.name} <span className="text-slate-900 font-extrabold">Services</span></h2>
         <button 
-          onClick={() => navigate(`/vendors?category=${category._id}&location=${selectedLocation}`)}
+          onClick={() => onViewAllClick ? onViewAllClick(category) : navigate(`/vendors?category=${category._id}&location=${selectedLocation}`)}
           className="group flex items-center gap-2 text-sm font-semibold text-[#2563EB] hover:text-blue-800 transition-colors"
         >
           View All <span className="transform transition-transform group-hover:translate-x-1">→</span>
