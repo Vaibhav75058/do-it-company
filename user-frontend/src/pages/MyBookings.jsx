@@ -74,12 +74,13 @@ const MyBookings = () => {
       };
 
       const handleNewMessage = (msg) => {
+        if (msg.senderModel === 'User') return; // Ignore own messages
         playSound('message');
-        if (!showChatModal || (chatBooking && chatBooking._id !== msg.bookingId)) {
+        if (!showChatModal || (chatBooking && chatBooking._id !== msg.booking)) {
           setChatNotification({
-            bookingId: msg.bookingId,
-            senderName: msg.senderName || 'Partner',
-            text: msg.text
+            bookingId: msg.booking,
+            senderName: msg.sender?.name || 'Partner',
+            text: msg.content
           });
         }
       };

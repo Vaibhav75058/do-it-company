@@ -147,12 +147,13 @@ const Dashboard = () => {
       };
 
       const handleNewMessage = (msg) => {
+        if (msg.senderModel === 'Vendor') return; // Ignore own messages
         playSound('message');
-        if (!showChatModal || (chatBooking && chatBooking._id !== msg.bookingId)) {
+        if (!showChatModal || (chatBooking && chatBooking._id !== msg.booking)) {
           setChatNotification({
-            bookingId: msg.bookingId,
-            senderName: msg.senderName || 'Customer',
-            text: msg.text
+            bookingId: msg.booking,
+            senderName: msg.sender?.name || 'Customer',
+            text: msg.content
           });
         }
       };
