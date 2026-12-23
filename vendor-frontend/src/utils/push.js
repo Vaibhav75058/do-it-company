@@ -16,6 +16,7 @@ const urlBase64ToUint8Array = (base64String) => {
 }
 
 export const subscribeUserToPush = async (role = 'vendor') => {
+  if (!import.meta.env.VITE_VAPID_PUBLIC_KEY || !('Notification' in window)) return false;
   if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
     console.warn('Push notifications are not supported by the browser.');
     return false;

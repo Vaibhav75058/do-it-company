@@ -1,3 +1,4 @@
+import { SOCKET_URL } from '../services/endpoints';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import { AuthContext } from './AuthContext';
@@ -10,7 +11,7 @@ export const SocketProvider = ({ children }) => {
 
   useEffect(() => {
     if (token) {
-      const socketInstance = io(import.meta.env.VITE_API_URL.replace('/api', ''), {
+      const socketInstance = io(SOCKET_URL, {
         auth: { token }
       });
 

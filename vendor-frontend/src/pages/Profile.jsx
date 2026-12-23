@@ -1,3 +1,4 @@
+import { API_URL } from '../services/endpoints';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -62,7 +63,7 @@ const Profile = () => {
     setLoadingReviews(true);
     try {
       const token = localStorage.getItem('doit_vendor_token');
-      const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+      const baseURL = API_URL;
       const res = await fetch(`${baseURL}/reviews/vendor`, {
         headers: {
           'Content-Type': 'application/json',

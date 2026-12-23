@@ -1,7 +1,8 @@
+import { API_URL } from './endpoints';
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || `http://${window.location.hostname}:5000/api`,
+  baseURL: API_URL,
   headers: {
     'Content-Type': 'application/json'
   }

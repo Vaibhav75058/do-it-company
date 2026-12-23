@@ -1,0 +1,15 @@
+{
+  "name": "do-it-company",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "setup": "npm --prefix backend ci --include=dev && npm --prefix user-frontend ci --include=dev && npm --prefix admin-frontend ci --include=dev && npm --prefix vendor-frontend ci --include=dev",
+    "build": "npm --prefix user-frontend run build && npm --prefix admin-frontend run build && npm --prefix vendor-frontend run build",
+    "start": "npm --prefix backend start",
+    "user": "npm --prefix user-frontend run dev",
+    "admin": "npm --prefix admin-frontend run dev",
+    "vendor": "npm --prefix vendor-frontend run dev"
+  }
+}

@@ -43,6 +43,12 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Keep health checks available while the database connects or reconnects.
+app.get('/api/ready', (req, res) => {
+  const ready = require('mongoose').connection.readyState === 1;
+  res.status(ready ? 200 : 503).json({ ready });
+});
+
 // Auth Routes
 const authRoutes = require('./routes/authRoutes');
 app.use('/api/auth', authRoutes);

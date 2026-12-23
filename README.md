@@ -1,4 +1,21 @@
-# Society Web - Urban Company Clone
+# Do IT Company
+
+## Run the four apps locally
+
+Use Node 22.12+ or Node 24. From this repository's root run `npm run setup` on a fresh checkout. This installs each app from its own lockfile. To compile all three portals run `npm run build`.
+
+Set MONGO_URI and JWT_SECRET in backend/.env. Keep that file private. Configure payment, uploads and web push separately before testing those features. Without VAPID keys the core services can still start.
+
+Run these commands in separate terminals from the root.
+
+| Command | Service |
+| --- | --- |
+| npm start | Backend on port 5000 |
+| npm run user | Customer on port 5173 |
+| npm run vendor | Vendor on port 5174 |
+| npm run admin | Admin on port 5175 |
+
+Check http://localhost:5000/api/ready before testing login or bookings. A 503 means MongoDB is unavailable. Each Vite app defaults to port 5000 on the same hostname in development. Production defaults to same-origin /api and Socket.IO. For a separate backend set VITE_API_URL to its HTTPS URL ending in /api in each portal before building. Configure static hosting to rewrite frontend routes to index.html.
 
 A comprehensive platform connecting users with local service professionals. The project is divided into a Node.js backend and three separate React-based frontend portals for Users, Vendors, and Admins.
 

@@ -3,14 +3,21 @@ const dotenv = require('dotenv');
 
 dotenv.config();
 
-webpush.setVapidDetails(
-  process.env.VAPID_SUBJECT,
-  process.env.VAPID_PUBLIC_KEY,
-  process.env.VAPID_PRIVATE_KEY
-);
+let pushEnabled = false;
+const { VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY } = process.env;
+if (VAPID_SUBJECT && VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY) {
+  try {
+    webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+    pushEnabled = true;
+  } catch {
+    console.warn('Push disabled: invalid VAPID configuration.');
+  }
+} else {
+  console.warn('Push disabled: VAPID configuration is incomplete.');
+}
 
 const sendPushNotification = async (subscription, dataToSend) => {
-  if (!subscription) {
+  if (!pushEnabled || !subscription) {
     return;
   }
   try {
